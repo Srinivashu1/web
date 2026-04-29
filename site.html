@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cake Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <h1>Cake Shop</h1>
+
+    locationMark = [ <br>
+            // [13.021980235412695, 80.20911051109672], <-- Dona Cake world<br>  
+            [13.038976355844541, 80.09233732643119]  <-- Other area <br> 
+        ];
+
+    <!-- Modal -->
+    <div class="modal fade" id="notAvailableShop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="notAvailableShopLabel" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <!-- Header -->
+                <div class="modal-header">
+                    <h5 class="modal-title" id="notAvailableShopLabel">
+                        Shop Unavailable
+                    </h5>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body text-center">
+                    Sorry, this shop is currently not available at your location.
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const locationMark = [
+            [13.021980235412695, 80.20911051109672],
+            [13.038976355844541, 80.09233732643119]
+        ];
+
+        const distanceRadius = 10; // 10 km
+
+        // Haversine formula — returns distance in km between two coordinates
+        function getDistanceKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a =
+                Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * Math.PI / 180) *
+                Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        // Returns true if user is within distanceRadius of ANY shop location
+        function isWithinServiceArea(userLat, userLon) {
+            return locationMark.some(([shopLat, shopLon]) => {
+                const dist = getDistanceKm(userLat, userLon, shopLat, shopLon);
+                console.log(`Distance to [${shopLat}, ${shopLon}]: ${dist.toFixed(2)} km`);
+                return dist <= distanceRadius;
+            });
+        }
+
+        function showNotAvailableModal() {
+            const modal = new bootstrap.Modal(document.getElementById('notAvailableShop'));
+            modal.show();
+        }
+
+        function checkLocation() {
+            if (!navigator.geolocation) {
+                console.warn('Geolocation not supported.');
+                showNotAvailableModal();
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                ({ coords }) => {
+                    const { latitude, longitude } = coords;
+                    console.log(`User location: ${latitude}, ${longitude}`);
+
+                    if (!isWithinServiceArea(latitude, longitude)) {
+                        showNotAvailableModal();
+                    } 
+                    
+                },
+                (err) => {
+                    showNotAvailableModal(); // Fail safe: show modal if denied
+                }
+            );
+        }
+
+        // Wait for Bootstrap JS to be ready before showing modal
+        document.addEventListener('DOMContentLoaded', checkLocation);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
