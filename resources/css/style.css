@@ -58,7 +58,127 @@
 .polaroid-label {
   margin-top: 6px;
   font-size: 12px;
-  color: var(--color-text-primary);
+  color: #444343;
   text-align: center;
   line-height: 1.3;
+}
+
+/* Cards 5.5 shows */
+
+a {
+  text-decoration: none;
+  color: #dd2745;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+/* ── Scrollbar (Windows) ───────────────────────────────── */
+.win ::-webkit-scrollbar {
+  width: 10px;
+  padding: 0;
+}
+.win ::-webkit-scrollbar-button {
+  display: none;
+}
+.win ::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 10px;
+}
+.win ::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+
+/* ── Utility ───────────────────────────────────────────── */
+.no-margin {
+  margin: 0;
+}
+.fit-content {
+  width: fit-content;
+}
+.no-background {
+  background: none;
+}
+.img-responsive {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Typography scale ──────────────────────────────────── */
+.Heading-5--Bold {
+  font-size: 20px;
+  font-weight: 700;
+}
+.Paragraph-16-M--Regular {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* ── Section wrapper ───────────────────────────────────── */
+.home-slides {
+  padding: 0 16px;
+}
+
+/* ── Header ────────────────────────────────────────────── */
+.slides-header {
+  margin-bottom: 16px;
+}
+.hdr-ctr {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.subtitle-txt {
+  color: #636363;
+}
+.lh-20--S {
+  line-height: 20px;
+}
+
+/* ── Slides container ──────────────────────────────────── */
+/* Hide scrollbar visually but keep scroll behavior */
+.slides-container {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE / Edge */
+}
+.slides-container::-webkit-scrollbar {
+  display: none; /* Chrome / Safari */
+}
+
+/* ── Individual tile ───────────────────────────────────── */
+.slides-tiles {
+  width: auto;
+  height: auto;
+  padding-right: 16px;
+  flex-shrink: 0;
+}
+.slides-container .slides-tiles:last-child {
+  padding-right: 48px;
+}
+
+.br-tile.slides-slicktile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.slides-img-container {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+.slides-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slides-container-text {
+  text-align: center;
+  color: #000;
 }
